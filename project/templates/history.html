@@ -1,0 +1,81 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    History
+{% endblock %}
+
+{% block main %}
+        <div class="container-fluid py-2 text-center">
+            <h3 class="titleFilter">History Of {{fullName}} ({{username}})</h3>
+            <br>
+            <!-- TODO: Create a form for users to submit a name, a month, and a day -->
+            <form action="/history" method = "Post">
+                {% if session["admin"]%}
+                    <input autocomplete="off" name = "historyID" type="number" min = 1 placeholder="historyID"></input>
+                {% endif %}
+                <input  autocomplete="off" name = "hours" type = "number" placeholder="hours" min = 0></input>
+                <select autocomplete="off" autofocus class="inLine form-select mx-auto w-auto" id="status" name="status">
+                    <option disabled selected>Hour Status</option>
+                    <option value = 'No Filter'>No filter</option>
+                    <option value = 'More'>Extra Hours</option>
+                    <option value = 'Less'>Rest Hours</option>
+                </select>
+                <select autocomplete="off" autofocus class="inLine form-select mx-auto w-auto" id="acceptanceStatus" name="acceptanceStatus">
+                    <option disabled selected>Acceptance Status</option>
+                    <option value = 'No Filter'>No filter</option>
+                    <option value = 'Accepted'>Accepted</option>
+                    <option value = 'Rejected'>Rejected</option>
+                </select>
+                <select autocomplete="off" autofocus class="inLine form-select mx-auto w-auto" id="order" name="order">
+                    <option disabled selected>Order By</option>
+                    {% if session["admin"]%}
+                    <option value = 'historyID'>History ID</option>
+                    {% endif %}
+                    <option value = 'hours'>Hours</option>
+                    <option value = 'confirmationDate'>Confirmation Date</option>
+                </select>
+                <select autocomplete="off" autofocus class="inLine form-select mx-auto w-auto" id="direction" name="direction">
+                    <option disabled selected>dir</option>
+                    <option value = 'ASC'>Asc</option>
+                    <option value = 'DESC'>Desc</option>
+                </select>
+                <input class = "btn btn-primary" type = "submit" value = "Filter"></input>
+            </form>
+        </div>
+        </div>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    {% if session["admin"]%}
+                    <th>History ID</th>
+                    <th>User ID</th>
+                    {% endif %}
+                    <th>Hours</th>
+                    <th>Hour Status</th>
+                    <th>Acceptance Status</th>
+                    <th>Confirmation Date</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in table %}
+                    <!-- TODO: Loop through the database entries to display them in this table -->
+                    <tr>
+                        {% if session["admin"]%}
+                        <td>{{row["historyID"]}}</td>
+                        <td>{{row["userID"]}}</td>
+                        {% endif %}
+                        <td>{{row["hours"]}}</td>
+                        {% if row["status"] == "More"%}
+                            <td>Extra Hours</td>
+                        {% else %}
+                            <td>Rest Hours</td>
+                        {% endif %}
+                        <td>{{row["acceptanceStatus"]}}</td>
+                        <td>{{row["confirmationDate"]}}</td>
+                        <td>{{row["description"]}}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+{% endblock %}

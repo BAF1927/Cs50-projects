@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Register Hours
+{% endblock %}
+{% block main %}
+<div class="container-fluid py-2 text-center">
+    <h3 class="titleFilter">Register Hours</h3>
+    <br>
+</div>
+    <form action="/registerHours" method="post">
+        <div class="mb-3">
+            <input autocomplete="off" name = "hours" type="number" min = 1 placeholder="hours"></input>
+        </div>
+        <select autocomplete="off" autofocus class= "form-select mx-auto w-auto" id="hourStatus" name="hourStatus">
+            <option disabled selected>Hour Status</option>
+            <option value = "More">Extra Hours</option>
+            <option value = "Less">Rest Hours</option>
+        </select>
+        <div class="form-group">
+            <label for="description">Description</label>
+            <center>
+            <textarea class="half-width form-control" id="description" name = "description" rows="3"></textarea>
+            </center>
+          </div>
+        <button class="btn btn-primary" type="submit">Register</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,24 @@
+/* Size for brand */
+/*I used CS50 Finance for inspiration of my aplication*/
+nav .navbar-brand
+{
+    font-size: xx-large;
+}
+/*I used Veda's code to get some title filters in order for my website to look good
+Veda: https://codepen.io/vedadesigns/pen/GPxYZg*/
+#hourBankTitle{
+    font-family: "Copperplate";
+    font-family:"Playfair Display", serif;
+    text-transform:uppercase;
+    letter-spacing: 2px;
+}
+.inLine{
+    display: inline;
+}
+.half-width {
+    width: 50%;
+}
+.titleFilter{
+    font-weight: 700;
+    font-family: "Playfair Display","Bookman",serif;
+}

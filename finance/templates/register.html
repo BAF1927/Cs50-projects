@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Register
+{% endblock %}
+
+{% block main %}
+    <script>
+        document.addEventListener("DOMContentLoaded", function(){
+            let sendMessage ={{message}};
+            if(sendMessage == 1){
+                alert("All data must be filled");
+            }
+            else if(sendMessage == 2){
+                alert("The two passwords inserted are not the same");
+            }
+            else if(sendMessage == 3){
+                alert("The password must at least have 1 letter and 1 number");
+            }
+            else if(sendMessage == 4){
+                alert("The Username already exists");
+            }
+        });
+    </script>
+    <form action="/register" method="post">
+        <div class="mb-3">
+            <input autocomplete="off" autofocus class="form-control mx-auto w-auto" id="username" name="username" placeholder="Username" type="text">
+        </div>
+        <div class="mb-3">
+            <input class="form-control mx-auto w-auto" id="password" name="password" placeholder="Password" type="password">
+        </div>
+        <div class="mb-3">
+            <input class="form-control mx-auto w-auto" id="password" name="confirmation" placeholder="Confirm Password" type="password">
+        </div>
+        <button class="btn btn-primary" type="submit">Register</button>
+    </form>
+{% endblock %}

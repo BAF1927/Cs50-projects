@@ -1,0 +1,13 @@
+sort1 uses: bubble sort
+
+How do you know?: Because it took a longer time than the rest in the more complex programs, but it was faster than sort
+3 in the simpler problems.
+
+sort2 uses: merge sort
+
+How do you know?: Because it was the fastest running code and loaded super quickly in the random with 50,000.
+
+sort3 uses: selection sort
+
+How do you know?: Because it took some time to load in the more complex arrays, but it loaded slower than the sort1
+in the simpler problems.

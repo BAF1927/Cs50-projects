@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Finance Portfolio
+{% endblock %}
+
+{% block main %}
+<script>
+    document.addEventListener("DOMContentLoaded", function(){
+        let sendMessage ={{message}};
+        if(sendMessage == 1){
+            alert("Thank you for your purchase");
+        }
+        else if(sendMessage == 2){
+            alert("You sold your shares successfully");
+        }
+    });
+</script>
+    <h1>Finance Portfolio</h1>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Symbol</th>
+                <th>Name</th>
+                <th>Shares</th>
+                <th>Price</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+       <tbody>
+            {% for row in table %}
+                <!-- TODO: Loop through the database entries to display them in this table -->
+                {% if row["shares"] > 0 %}
+                <tr>
+                    <td>{{row["symbol"]}}</td>
+                    <td>{{row["name"]}}</td>
+                    <td>{{row["shares"]}}</td>
+                    <td>{{row["price"]}}</td>
+                    <td>{{row["total"]}}</td>
+                </tr>
+                {% endif %}
+            {% endfor %}
+        </tbody>
+    </table>
+    <p class="fw-bold" colspan="4">User Cash: {{userCash}}</p>
+    <p class="fw-bold" colspan="4">Total value (Stocks and Cash): {{total}}</p>
+{% endblock %}

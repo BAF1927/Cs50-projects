@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+        <link href="styles.css" rel="stylesheet">
+        <title>Robotics At My School</title>
+        <script>
+            var counter = 0;
+            var sources = [];
+            sources.push("FIRST1.JPG");
+            sources.push("FIRST2.JPG");
+            sources.push("FIRST3.JPG");
+            sources.push("FIRST4.JPG");
+            sources.push("FIRST5.JPG");
+            sources.push("FIRST6.JPG");
+            var images = document.getElementById("competitionImages");
+            var previousButton = document.getElementById("previousButton");
+            var nextButton = document.getElementById("nextButton");
+            document.addEventListener("DOMContentLoaded", function(){
+            //With the correctAnswer1 variable I stored the button with the correct answer
+            images = document.getElementById("competitionImages");
+            previousButton = document.getElementById("previousButton");
+            nextButton = document.getElementById("nextButton");
+            previousButton.addEventListener("click", function(){
+                counter--;
+                if(counter < 0){
+                    counter = sources.length - 1;
+                }
+                images.src = sources[counter];
+            });
+            nextButton.addEventListener("click", function(){
+                counter++;
+                if(counter >= sources.length){
+                    counter = 0;
+                }
+                images.src = sources[counter];
+            });
+        });
+        </script>
+    </head>
+    <body id = "bodyRoboticsSchool" class="container-fluid">
+        <ul id = "pageBar" class="list-group list-group-horizontal container-fluid">
+            <li class="topList list-group-item container-fluid"><a href = "index.html"  class = "menuLinks">Home</a></li>
+            <li class="topList list-group-item container-fluid"><a href = "roboticsCompetition.html"  class = "menuLinks">Robotics Competition</a></li>
+            <li class="topList list-group-item container-fluid"><a href = "roboticsSchool.html"  class = "menuLinks">Robotics At My School</a></li>
+            <li id = "lastItem" class="topList list-group-item container-fluid"><a href = "coding.html"  class = "menuLinks">Coding</a></li>
+        </ul>
+        <br>
+        <div>
+            <h1 class = "titles">Pictures</h1>
+            <image alt = "Pictures of Bruno at Nuts & Volts" id = "competitionImages" src = "FIRST1.JPG" class="pictures container-fluid">
+            <br>
+            <div id = "buttonContainer">
+                <button id = "previousButton" class ="btn btn-primary btn-lg">Previous</button>
+                <button id = "nextButton" class ="btn btn-primary btn-lg">Next</button>
+            </div>
+        </div>
+        <br>
+        <div id = "divHomeMenu" class="container-fluid">
+            <p>
+                On January 1st of 2022,
+                I joined the representative robotics team of my highschool, Nuts & Volts.
+                We were just returning to school from the pandemic and this meant that the team members from previous years
+                had already graduated, so there were no members in the robotics team. We started from zero. Three people
+                joined the team, and we had few resources and money.  It was my biggest challenge yet, and what increased
+                the challenge was that we had 2 months to prepare for the competition.
+            </p>
+            <p>
+                We competed in the First Robotics Competition, a competition where we needed to score the biggest amount of
+                points with our alliance consisting of 3 teams.  I already had experience in programming, so I decided to
+                take care of that.  It wasn&#39;t that easy. I was experienced with sequential programming, but I needed to
+                learn Object Oriented Programming. I also needed to learn to program in Java, because that is one of the
+                programming languages that worked in the hardware we used. I worked constantly, invited new people to the
+                team and in the end we were eleven teammates. Even though I was the youngest of the team, due to my
+                experiences in competitions and robotics, I became the leader and I guided them towards our objectives.
+            </p>
+            <p>
+                We were progressing, but the robot wasn&#39;t ready on time. Fortunately due to negotiations and strategy planning
+                with the other alliances, we made enough points to become leaders of alliances for the semifinals.
+                In the end we got 8th place as alliance leaders in our first robotics competition.
+            </p>
+            <p>
+                What happened next? Some people left the team, worked less, and their motivation was low.
+                I kept practicing and learning how to fix the mistakes I made in the previous competition.
+                I motivated the team and we kept going. A new semester began in August and a lot of people joined the team.
+                More members left, but new members with new skills and knowledge in robotics joined the team.
+            </p>
+            <p>
+                We changed the structure of the team, trained the new members, and we got ready for our next challenge.
+                We competed in an Off Season in Guadalajara from October 13 to October 15. An Off Season is a friendly
+                competition that works the same way as an official FIRST Robotics Competition, has the same challenge
+                of the current year, and the same rules. The only difference is that it isn&#39;t official and there are
+                no prizes. We competed, the robot moved, we scored points, and we got 7th place as leaders of alliances.
+                We keep getting better and better as times go by. We started from zero and ended with a good team.
+                I am still impressed by how much we progressed from the beginning. I was there from day one, and I
+                have been guiding them ever since. Next season in 2023, We will be ready for whatever challenge comes,
+                because we already know how the competition works, how much time we have, and what we need to do in order
+                for us to have a robot ready and functional.
+            </p>
+        </div>
+        <div>
+            <h1 class="titles" >Video</h1>
+            <video class="pictures" controls>
+                <source src="FIRST7.mp4" type="video/mp4">
+            </video>
+        </div>
+    </body>
+</html>

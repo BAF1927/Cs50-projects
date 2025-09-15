@@ -1,0 +1,1 @@
+SELECT birth AS Year FROM people WHERE name = "Emma Stone";

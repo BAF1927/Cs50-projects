@@ -1,0 +1,106 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Hours Bank
+{% endblock %}
+
+{% block main %}
+    <div class="container-fluid py-2 text-center">
+        <h3 class="titleFilter">Filter Hours Bank</h3>
+        <br>
+        <!-- TODO: Create a form for users to submit a name, a month, and a day -->
+        <form action="/" method = "Post">
+            {% if session["admin"]%}
+                <input autocomplete="off" name = "ID" type="number" min = 1 placeholder="ID"></input>
+            {% endif %}
+            <input autocomplete="off" name = "username" type = "text" placeholder="userName"></input>
+            <input autocomplete="off"  name = "name" type = "text" placeholder="name"></input>
+            <input autocomplete="off"  name = "lastName" type = "text" placeholder="last name"></input>
+            <input  autocomplete="off" name = "hours" type = "number" placeholder="hours" min = 0></input>
+            <select autocomplete="off" autofocus class="inLine form-select mx-auto w-auto" id="username" name="hourStatus">
+                <option disabled selected>Hour Status</option>
+                <option value = 'No Filter'>No filter</option>
+                <option value = 'Balanced'>Balanced</option>
+                <option value = 'Debt'>Debt</option>
+                <option value = 'Spare'>Spare</option>
+            </select>
+            <select autocomplete="off" autofocus class="inLine form-select mx-auto w-auto" id="order" name="order">
+                <option disabled selected>Order By</option>
+                {% if session["admin"]%}
+                    <option value = 'ID'>ID</option>
+                {% endif %}
+                <option value = 'userName'>username</option>
+                <option value = 'Hours'>Hours</option>
+            </select>
+            <select autocomplete="off" autofocus class="inLine form-select mx-auto w-auto" id="order" name="direction">
+                <option disabled selected>dir</option>
+                <option value = 'ASC'>Asc</option>
+                <option value = 'DESC'>Desc</option>
+            </select>
+            <input class = "btn btn-primary"  type = "submit" value = "Filter"></input>
+        </form>
+    </div>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                {% if session["admin"]%}
+                    <th>ID</th>
+                    <th>View History</th>
+                {% endif %}
+                <th>Username</th>
+                <th>Name</th>
+                <th>Last Name</th>
+                <th>Hour Status</th>
+                <th>Hours</th>
+                {% if session["admin"]%}
+                    <th>Make/Remove Admin</th>
+                    <th>Delete User</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in table %}
+                <!-- TODO: Loop through the database entries to display them in this table -->
+                <tr>
+                    {% if session["admin"]%}
+                    <td>{{row["id"]}}</td>
+                    <td>
+                        <form action="/history" method="post">
+                            <input type="hidden" name="userID" value = "{{row['id']}}">
+                            <button class="btn btn-primary" type="submit">View History</button>
+                        </form>
+                    </td>
+                    {% endif %}
+                    <td>{{row["username"]}}</td>
+                    <td>{{row["name"]}}</td>
+                    <td>{{row["lastName"]}}</td>
+                    <td>{{row["hourStatus"]}}</td>
+                    <td>{{row["hours"]}}</td>
+                    {% if session["admin"]%}
+                        {% if row["admin"] == 1%}
+                            <td>
+                                <form action="/makeAdmin" method="post">
+                                    <input type="hidden" value = "{{row['id']}}" name="adminUserID">
+                                    <button class="btn btn-danger" type="submit">REMOVE ADMIN</button>
+                                </form>
+                            </td>
+                        {% else %}
+                            <td>
+                                <form action="/makeAdmin" method="post">
+                                    <input type="hidden" value = "{{row['id']}}" name="adminUserID">
+                                    <button class="btn btn-primary" type="submit">Make Admin</button>
+                                </form>
+                            </td>
+                        {% endif %}
+                        <td>
+                            <form action="/deleteUsers" method="post">
+                                <input type="hidden" value = "{{row['id']}}" name="deleteUserID">
+                                <button class="btn btn-danger" type="submit">DELETE USER</button>
+                            </form>
+                        </td>
+                    {% endif %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

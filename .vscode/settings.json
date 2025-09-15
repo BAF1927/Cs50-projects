@@ -1,0 +1,9 @@
+{
+    "gitdoc.enabled": true,
+    "files.associations": {
+        "stdio.h": "c",
+        "string_view": "c"
+    },
+    "workbench.preferredLightColorTheme": "Default Dark Modern",
+    "workbench.colorTheme": "Default Dark Modern"
+}

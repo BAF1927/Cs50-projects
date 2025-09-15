@@ -1,0 +1,116 @@
+#bodyIndex{
+    width: 100%;
+    background-image: url("Cerro_de_la_Silla.jpg");
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+}
+#bodyRoboticsCompetition{
+    width: 100%;
+    background-image: url("MakeXBanner.jpg");
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+}
+#bodyRoboticsSchool{
+  width: 100%;
+  background-image: url("Nuts&VoltsLogo.png");
+background-repeat: no-repeat;
+background-attachment: fixed;
+background-size: cover;
+}
+#bodyCoding{
+  width: 100%;
+  background-image: url("CodingAcademyBanner.jpg");
+background-repeat: no-repeat;
+background-attachment: fixed;
+background-size: cover;
+}
+.menuLinks{
+    color: #ffffff;
+    text-decoration: none;
+  }
+.menuLinks:hover {
+    color: #ffffff;
+    text-decoration: underline;
+  }
+.topList{
+    font-family: "Copperplate";
+    width: 100%;
+    margin-right: 0px;
+    margin-left: 0px;
+    color:  #ffffff;
+    font-weight: bold;
+    border-color: #ffffff;
+    background-color: #0EBFBA;
+}
+.roboticsContainers{
+  width: 100%;
+  height: 50%;
+}
+.pictures{
+  width: 30%;
+  height: 40%;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+.titles{
+  font-family: "Copperplate";
+  text-align: center;
+  background-color: #ffffff;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 15%;
+}
+#pageBar{
+    text-align: center;
+    width: 100%;
+    margin-right: 0px;
+    margin-left: 0px;
+}
+#lastItem{
+    width: 100%;
+    color:  #ffffff;
+    border-color: #ffffff;
+    background-color: #0EBFBA;
+    border-radius: 0px;
+}
+#divPictureBruno{
+    margin-top: 100px;
+    width: 100%;
+    height: 30%;
+}
+#divHomeMenu{
+    width: 100%;
+    height: 50%;
+    background-color: #ffffff;
+    margin: none;
+}
+#pictureBruno{
+    width: 30%;
+    height: 40%;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+#pictureCompetition1{
+  width: 10%;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+#buttonContainer{
+  text-align: center;
+}
+#nextButton{
+  color: white;
+  opacity: 1.0;
+}
+#previousButton{
+  color: white;
+  opacity: 1.0;
+}
+
+

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+        <link href="styles.css" rel="stylesheet">
+        <title>Robotics Competition</title>
+        <script>
+            var counter = 0;
+            var sources = [];
+            sources.push("competition1.jpg");
+            sources.push("competition2.jpg");
+            sources.push("competition3.jpg");
+            sources.push("competition4.jpg");
+            sources.push("competition5.jpg");
+            var images = document.getElementById("competitionImages");
+            var previousButton = document.getElementById("previousButton");
+            var nextButton = document.getElementById("nextButton");
+            document.addEventListener("DOMContentLoaded", function(){
+            //With the correctAnswer1 variable I stored the button with the correct answer
+            images = document.getElementById("competitionImages");
+            previousButton = document.getElementById("previousButton");
+            nextButton = document.getElementById("nextButton");
+            previousButton.addEventListener("click", function(){
+                counter--;
+                if(counter < 0){
+                    counter = sources.length - 1;
+                }
+                images.src = sources[counter];
+            });
+            nextButton.addEventListener("click", function(){
+                counter++;
+                if(counter >= sources.length){
+                    counter = 0;
+                }
+                images.src = sources[counter];
+            });
+        });
+        </script>
+    </head>
+    <body id = "bodyRoboticsCompetition" class="container-fluid">
+        <ul id = "pageBar" class="list-group list-group-horizontal container-fluid">
+            <li class="topList list-group-item container-fluid"><a href = "index.html"  class = "menuLinks">Home</a></li>
+            <li class="topList list-group-item container-fluid"><a href = "roboticsCompetition.html"  class = "menuLinks">Robotics Competition</a></li>
+            <li class="topList list-group-item container-fluid"><a href = "roboticsSchool.html"  class = "menuLinks">Robotics At My School</a></li>
+            <li id = "lastItem" class="topList list-group-item container-fluid"><a href = "coding.html"  class = "menuLinks">Coding</a></li>
+        </ul>
+        <br>
+        <div>
+            <h1 class = "titles">Pictures</h1>
+            <image alt = "Pictures of Bruno during the Competition" id = "competitionImages" src = "competition1.jpg" class="pictures container-fluid">
+            <br>
+            <div id = "buttonContainer">
+                <button id = "previousButton" class ="btn btn-primary btn-lg">Previous</button>
+                <button id = "nextButton" class ="btn btn-primary btn-lg">Next</button>
+            </div>
+        </div>
+        <br>
+        <div id = "divHomeMenu" class="container-fluid">
+            <p>
+                From November 8 to November 10 of 2019, I participated in the national robotics tournament Make
+                X Robotics Competition Mexico 2019 in the City Guardian highschool category. There were 60 teams
+                from the entire country competing, and  the structure of the competition was that teams made of two
+                people had to make the most points by completing a series of <a href = "https://www.youtube.com/watch?v=Xv2soOqtwGw">tasks</a>
+                with coding and the ability of driving robots with an alliance composed of another team.
+                In the first stage there were 3 rounds and in each round you switched alliances randomly.
+            </p>
+            <p>
+                My team represented Coding Academy and our team&#39;s name was Coding Academy Warriors.
+                Throughout the entire competition we faced many challenges and obstacles like robot calibrations,
+                robots not working properly, alliances that couldn&#39;t complete certain tasks, but we managed to solve them.
+                For our robot problems, we kept ourselves calmed and kept trying until we completed them. For our alliances
+                that couldn&#39;t complete some tasks, we negotiated with them, so that we could make the most amount of points
+                possible and that we all benefited. My partner and I worked hard with our alliances and we managed to
+                get in the top 5 of the first stage of the competition. The best 32 teams continued to the new stage and
+                the top 5 had the honor of choosing their alliance first for the next phase.
+            </p>
+            <p>
+                The team of my brother, Coding Academy Steel, got a higher placement than ours, so they chose us to be
+                their alliance. The competition got tougher, but we gave our best for the rest of the competition,
+                and on November 10 of 2019, when they were announcing the winners, they said that the winner alliance was
+                Coding Academy Warriors and Coding Academy Steel, obtaining the 1st place nationally in our category.
+                 The alliance at first place had the honor of representing Mexico in the international competition Make X
+                 World Championship 2019 in the category City Guardian-Intermidate Group in the city of Guangzhou, China,
+                 from November 28 to the first of December.
+            </p>
+            <p>
+                In the championship there were 50 teams from around the world. There were new challenges, new competitors,
+                and little time to prepare. We used our time wisely, we practiced doing multiple coding exercises and
+                practicing with people of different countries. In the first phase, my alliances were the teams from India,
+                Vietnam, and we got a round with Coding Academy Steel. We needed to plan things better and negotiate with
+                people from around the world throughout the competition. Fortunately people spoke some english so we talked
+                slowly to have good communication. Once we made our plans we practiced with the other teams and made sure we
+                were ready for our rounds.
+            </p>
+            <p>
+                In the championship there were 50 teams from around the world. There were new challenges, new competitors,
+                and little time to prepare. We used our time wisely, we practiced doing multiple coding exercises and
+                practicing with people of different countries. In the first phase, my alliances were the teams from India,
+                Vietnam, and we got a round with Coding Academy Steel. We needed to plan things better and negotiate with
+                people from around the world throughout the competition. Fortunately people spoke some english so we talked
+                slowly to have good communication. Once we made our plans we practiced with the other teams and made sure we
+                were ready for our rounds.
+            </p>
+            <p>
+                The results came in and our team got 8th place. The top 10 of 50 teams got to the finals and the top 5
+                got the chance of choosing the teams for being their alliance in the final round. All the captains of the
+                remaining teams were put inside a room, in order for us to talk and plan our alliances. I remember getting
+                there thinking that whatever happened after in the competition depended on my negotiations. I talked to the
+                three best teams of the competition. I got rejected in the first and second place, but I still had my
+                hopes up. Then I negotiated with the third place team and they accepted.
+            </p>
+            <p>
+                They were the team Yellowcat from Ukraine and we managed to make a great alliance. The next day, our robot
+                began to fail due to a motor not working. The tension increased but the team of Yellowcat and ours solved
+                our problems patiently as the tension began to increase. In the end we fixed the motor problem and
+                together we did the unexpected. We got third place in the Make X World Championship 2019. During this
+                experience I learned the importance of negotiation to achieve an objective, and that when you have to
+                solve an obstacle you need to calm down and solve the problem.
+            </p>
+        </div>
+        <div>
+            <h1 class="titles" >Video</h1>
+            <video class="pictures" controls>
+                <source src="competition6.mp4" type="video/mp4">
+            </video>
+        </div>
+    </body>
+</html>

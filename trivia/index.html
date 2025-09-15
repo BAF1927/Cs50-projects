@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+        <title>Trivia!</title>
+        <script>
+            // TODO: Add code to check answers to questions/
+            //First the program needs to load completley otherwise it doesn't work well
+            document.addEventListener("DOMContentLoaded", function(){
+            //With the correctAnswer1 variable I stored the button with the correct answer
+            let correctAnswer1 = document.querySelector(".correct");
+            correctAnswer1.addEventListener("click", function(){
+                //This code transforms the button to green
+                correctAnswer1.style.backgroundColor = "#00ff00";
+                //This code prints the correct message
+                document.querySelector("#status1").innerHTML = "Correct!";
+            });
+            //The incorrectAnswers variable stores all the buttons with the wrong answers
+            let incorrectAnswers = document.querySelectorAll(".incorrect");
+            //This for loop will travel accross the incorrectAnswers array and add the event listeners
+            for(let i = 0; i < incorrectAnswers.length; i++)
+            incorrectAnswers[i].addEventListener("click", function(){
+                //Here the buttons turn into the red color
+                incorrectAnswers[i].style.backgroundColor = "#ff0000";
+                //This code prints the incorrect message
+                document.querySelector("#status1").innerHTML = "Incorrect";
+            });
+            //This part checks the text forms
+            document.querySelector("form").addEventListener("submit", function(){
+                //Once the 2nd answer is submitted the answer variable gets its value in other words the user input
+                let answerBox = document.querySelector("#answer2");
+                let answer = answerBox.value;
+                //I made the program less case sensitive
+                if(answer.toLowerCase().includes("queen")){
+                    //If the answer is correct then the bakcground will change to green
+                    answerBox.style.backgroundColor = "#00ff00";
+                    //and it will also display correct beneath the question
+                    document.querySelector("#status2").innerHTML = "Correct!";
+                }
+                else{
+                    //If the answer is incorrect then the bakcground will change to red
+                    answerBox.style.backgroundColor = "#ff0000";
+                    //and it will also display incorrect beneath the question
+                    document.querySelector("#status2").innerHTML = "Incorrect";
+                }
+            });
+            });
+        </script>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Trivia!</h1>
+        </div>
+
+        <div class="container">
+            <div class="section">
+                <h2>Part 1: Multiple Choice </h2>
+                <hr>
+                <!-- TODO: Add multiple choice question here -->
+                <!-- Here the code creates the question with the heading specified -->
+                <h3>Which of the following bands plays the song "Human"? </h3>
+                <!-- In this section the correct and incorrect messages will be displayed-->
+                <p id = "status1"></p>
+                     <!-- This is the correct answer -->
+                    <button class = "correct">
+                        The Killers
+                    </button>
+                    <!-- This is a wrong answer -->
+                    <button class = "incorrect">
+                        Kings Of Leon
+                    </button>
+                     <!-- This is a wrong answer -->
+                    <button class = "incorrect">
+                        Queen
+                    </button>
+            </div>
+
+            <div class="section">
+                <h2>Part 2: Free Response</h2>
+                <hr>
+                <!-- TODO: Add free response question here -->
+                    <h3>Name of the band that plays the song "Don't Stop Me Now"</h3>
+                    <!-- In this section the correct and incorrect messages will be displayed-->
+                    <p id = "status2"></p>
+                    <!-- The form is submitted here. It returns false, so that it just updates the website -->
+                    <form onSubmit = "return false;">
+                        <!-- This is the text box -->
+                        <input id = "answer2" type = "text">
+                        <!--This is the check button -->
+                        <input type = "submit" value = "Check Answer!">
+                        </input>
+                    </form>
+            </div>
+        </div>
+    </body>
+</html>

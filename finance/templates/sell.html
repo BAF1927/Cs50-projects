@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Sell
+{% endblock %}
+
+{% block main %}
+    <script>
+        document.addEventListener("DOMContentLoaded", function(){
+            let sendMessage ={{message}};
+            if(sendMessage == 1){
+                alert("The stock inserted doesn't exist or isn't owned.");
+            }
+            else if(sendMessage == 2){
+                alert("The shares value is invalid.");
+            }
+            else if(sendMessage == 3){
+                alert("Please fill all the data");
+            }
+        });
+    </script>
+    <form action="/sell" method="post">
+        <div class="mb-3">
+            <h1>Sell Shares</h1>
+            <select autocomplete="off" autofocus class="form-select mx-auto w-auto" id="username" name="symbol">
+                <option disabled selected>Symbol</option>
+            {% for row in table %}
+                <!-- TODO: Loop through the database entries to display them in this table -->
+                {% if row["shares"] > 0 %}
+                    <option value = '{{row["symbol"]}}'>{{row["symbol"]}}</option>
+                {% endif %}
+            {% endfor %}
+            </select>
+            <br>
+            <input autocomplete="off" autofocus class="form-control mx-auto w-auto" id="username" name="shares" placeholder="Shares" type="number" min = 1>
+        </div>
+        <button class="btn btn-primary" type="submit">Sell</button>
+    </form>
+{% endblock %}

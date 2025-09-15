@@ -1,0 +1,93 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Admin Hour Requests
+{% endblock %}
+
+{% block main %}
+    {% if session["admin"]%}
+        <div class="container-fluid py-2 text-center">
+            <h3 class="titleFilter">Filter Hour Requests</h3>
+            <br>
+            <!-- TODO: Create a form for users to submit a name, a month, and a day -->
+            <form action="/adminHours" method = "Post">
+                {% if session["admin"]%}
+                    <input autocomplete="off" name = "requestID" type="number" min = 1 placeholder="requestID"></input>
+                    <input autocomplete="off" name = "userID" type="number" min = 1 placeholder="userID"></input>
+                {% endif %}
+                <input autocomplete="off" name = "username" type = "text" placeholder="userName"></input>
+                <input autocomplete="off"  name = "name" type = "text" placeholder="name"></input>
+                <input autocomplete="off"  name = "lastName" type = "text" placeholder="last name"></input>
+                <input  autocomplete="off" name = "hours" type = "number" placeholder="hours" min = 0></input>
+                <select autocomplete="off" autofocus class="inLine form-select mx-auto w-auto" id="status" name="status">
+                    <option disabled selected>Hour Status</option>
+                    <option value = 'No Filter'>No filter</option>
+                    <option value = 'More'>Extra Hours</option>
+                    <option value = 'Less'>Rest Hours</option>
+                </select>
+                <select autocomplete="off" autofocus class="inLine form-select mx-auto w-auto" id="order" name="order">
+                    <option disabled selected>Order By</option>
+                    {% if session["admin"]%}
+                        <option value = 'userID'>User ID</option>
+                    {% endif %}
+                    <option value = 'userName'>username</option>
+                    <option value = 'Hours'>Hours</option>
+                </select>
+                <select autocomplete="off" autofocus class="inLine form-select mx-auto w-auto" id="order" name="direction">
+                    <option disabled selected>dir</option>
+                    <option value = 'ASC'>Asc</option>
+                    <option value = 'DESC'>Desc</option>
+                </select>
+                <input class = "btn btn-primary"  type = "submit" value = "Filter"></input>
+            </form>
+        </div>
+        </div>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Request ID</th>
+                    <th>User ID</th>
+                    <th>Username</th>
+                    <th>Name</th>
+                    <th>Last Name</th>
+                    <th>Hours</th>
+                    <th>Status</th>
+                    <th>Description</th>
+                    <th>Accept User Request</th>
+                    <th>Reject User Request</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in table %}
+                    <!-- TODO: Loop through the database entries to display them in this table -->
+                    <tr>
+                        <td>{{row["requestID"]}}</td>
+                        <td>{{row["userID"]}}</td>
+                        <td>{{row["username"]}}</td>
+                        <td>{{row["name"]}}</td>
+                        <td>{{row["lastName"]}}</td>
+                        <td>{{row["hours"]}}</td>
+                        {% if row["status"] == "More"%}
+                            <td>Extra Hours</td>
+                        {% else %}
+                            <td>Rest Hours</td>
+                        {% endif %}
+                        <td>{{row["description"]}}</td>
+                        <td>
+                            <form action="/registerHourRequest" method="post">
+                                <input type="hidden" value = "{{row['requestID']}}" name="acceptRequestID">
+                                <button class="btn btn-primary" type="submit">Accept Request</button>
+                            </form>
+                        </td>
+                        <td>
+                            <form action="/deleteHourRequest" method="post">
+                                <input type="hidden" value = "{{row['requestID']}}" name="deleteRequestID">
+                                <button class="btn btn-danger" type="submit">Reject Request</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}
